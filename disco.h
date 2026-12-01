@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <string>
 #include <vector>
+using namespace std;
 #include "tipos.h"
 
 struct Archivo {
@@ -13,8 +14,8 @@ struct Archivo {
     long bloquesDatos;
     int inicio;
     double creadoEn;
-    std::vector<int> datos;
-    std::vector<int> indices;
+    vector<int> datos;
+    vector<int> indices;
 };
 
 enum EstadoAsignacion { ASIGNADO, SIN_ESPACIO, FRAGMENTADO };
@@ -25,7 +26,7 @@ struct ResultadoAcceso {
     int bloqueFisico;
     int accesos;
     int accesosIndice;
-    std::vector<int> recorrido;
+    vector<int> recorrido;
 };
 
 struct ResumenUso {
@@ -43,29 +44,29 @@ struct Disco {
     long bloqueBytes;
     long libres;
     int siguienteId;
-    std::vector<int> dueno;
-    std::vector<char> rol;
-    std::vector<Archivo> archivos;
+    vector<int> dueno;
+    vector<char> rol;
+    vector<Archivo> archivos;
 
     explicit Disco(const Parametros &p);
 
     long bloquesNecesarios(long bytes, long &indices) const;
     EstadoAsignacion crearArchivo(long tamanoKB, double instante, Archivo &creado, long &necesarios);
-    Archivo eliminarArchivo(std::size_t posicion);
+    Archivo eliminarArchivo(size_t posicion);
     ResultadoAcceso acceder(const Archivo &a, long offset) const;
 
     long mayorHueco() const;
     long cantidadHuecos() const;
     double fragmentacionExterna() const;
     ResumenUso resumen() const;
-    bool verificarIntegridad(std::string &motivo) const;
-    std::string mapa(int ancho) const;
+    bool verificarIntegridad(string &motivo) const;
+    string mapa(int ancho) const;
 
 private:
     long buscarHueco(long n) const;
-    std::vector<int> tomarLibres(long n) const;
+    vector<int> tomarLibres(long n) const;
 };
 
-std::string formatearBloques(const std::vector<int> &bloques, std::size_t maxTramos);
+string formatearBloques(const vector<int> &bloques, size_t maxTramos);
 
 #endif
